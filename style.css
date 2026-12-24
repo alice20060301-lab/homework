@@ -269,9 +269,10 @@ nav ul li ul li a { width: 130px; padding: 8px; }
 /* 放大圖片：介紹文字在右側 */
 .lightbox:not([style*="display: none"]) { display: flex !important; justify-content: center; align-items: flex-start; }
 .lightbox .lb-outerContainer { margin: 0; flex: none; }
-.lightbox .lb-dataContainer { width: 280px !important; margin: 0 0 0 16px; flex: none; }
-.lb-data .lb-caption { display: block; line-height: 1.8; font-weight: normal; font-size: 14px; }
-.lb-caption h3 { color: #fff; margin-bottom: 8px; }
+.lightbox .lb-dataContainer { width: 320px !important; margin: 0 0 0 24px; flex: none; align-self: center; }
+.lightbox .lb-data .lb-caption { display: block; line-height: 2; font-weight: normal; font-size: 17px; letter-spacing: 1px; }
+.lb-caption h3 { color: #fff; font-size: 22px; margin-bottom: 16px; }
+.lb-caption p { white-space: pre-line; }
 @media (max-width: 700px) {
   .lightbox:not([style*="display: none"]) { flex-direction: column; align-items: center; }
   .lightbox .lb-dataContainer { margin: 8px 0 0; }

@@ -16,5 +16,5 @@ $('a[data-lightbox]').each(function () {
   var name = $(this).attr('data-title');
   $(this).attr('data-title', '<h3>' + name + '</h3><p>' + (intro[name] || '') + '</p>');
 });
-lightbox.option({ maxWidth: Math.max(240, window.innerWidth - (window.innerWidth > 700 ? 360 : 40)), positionFromTop: 40 });
+lightbox.option({ maxWidth: Math.max(240, window.innerWidth - (window.innerWidth > 700 ? 400 : 40)), positionFromTop: 40 });
 
