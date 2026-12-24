@@ -4,15 +4,40 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陳羽姍作品集</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fonts/huninn.css"><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav><a href="index.html"><img class="logo" src="images/forest.svg" alt="首頁"></a><ul>
+<nav><ul>
 <li><a href="index.html">首頁</a></li><li><a href="about.html">關於我</a></li>
-<li><a href="gallery.html">作品集</a><ul><li><a href="gallery.html#design">平面設計</a></li><li><a href="gallery.html#draw">繪畫練習</a></li><li><a href="gallery.html#video">影片</a></li></ul></li>
+<li><a href="gallery.html">作品集</a><ul><li><a href="gallery.html#design">平面設計</a></li><li><a href="gallery.html#books">書籍作品</a></li><li><a href="gallery.html#draw">繪畫練習</a></li><li><a href="gallery.html#video">影片</a></li></ul></li>
 <li><a href="contect.html">聯絡我</a></li></ul></nav>
-<div class="hero"><div class="slogan"><h1 style="color:black">陳羽姍作品集</h1><a class="entrance" href="gallery.html"><div class="button",style="color:black">看作品</div></a></div></div>
-<footer>© 陳羽姍 作品集</footer>
+<div class="hero"><div class="slogan"><h1 style="color:black">profile</h1><div class="shapes"><a class="shape" style="--c:#f6b8b8" href="gallery.html#design"><svg viewBox="0 0 200 200"><path d="M100 180C40 135 10 105 10 65C10 35 33 18 58 18C78 18 92 30 100 45C108 30 122 18 142 18C167 18 190 35 190 65C190 105 160 135 100 180Z"/><text x="100" y="98">平面設計</text></svg></a><a class="shape" style="--c:#bfe0c4" href="gallery.html#books"><svg viewBox="0 0 200 200"><path d="M20 20H180V180H20Z"/><text x="100" y="108">書籍作品</text></svg></a><a class="shape" style="--c:#bcd4f0" href="gallery.html#draw"><svg viewBox="0 0 200 200"><path d="M100 12a88 88 0 1 1 0 176a88 88 0 1 1 0-176Z"/><text x="100" y="112">繪畫練習</text></svg></a><a class="shape" style="--c:#f7df9c" href="gallery.html#video"><svg viewBox="0 0 200 200"><path d="M100 6L124 70L193 73L139 116L158 183L100 145L42 183L61 116L7 73L76 70Z"/><text x="100" y="120">影片</text></svg></a><button id="pinBtn" aria-label="玩彈珠台" title="玩彈珠台"><svg viewBox="0 0 100 140"><path d="M8 130V46a42 42 0 0 1 84 0V130Z" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="35" cy="45" r="5"/><circle cx="65" cy="45" r="5"/><circle cx="50" cy="65" r="5"/><circle cx="32" cy="85" r="5"/><circle cx="62" cy="85" r="5"/><circle cx="50" cy="28" r="8" fill="#d33"/><path d="M8 108H92M29 108v22M50 108v22M71 108v22" stroke="#000" stroke-width="3"/></svg></button></div></div></div>
+<footer>profile</footer>
 
+<script>
+// 滑鼠停在圖案上時，不斷向外發射縮小版
+document.querySelectorAll('.slogan .shape').forEach(function (el) {
+  var timer;
+  function emit() {
+    var r = el.getBoundingClientRect(), size = r.width * 0.22;
+    var p = el.querySelector('svg').cloneNode(true);
+    p.querySelector('text').remove();
+    p.setAttribute('class', 'spark');
+    p.style.setProperty('--c', el.style.getPropertyValue('--c'));
+    p.style.width = p.style.height = size + 'px';
+    p.style.left = r.left + r.width / 2 - size / 2 + 'px';
+    p.style.top = r.top + r.height / 2 - size / 2 + 'px';
+    document.body.appendChild(p);
+    var angle = Math.random() * Math.PI * 2, far = r.width * (0.7 + Math.random() * 0.4);
+    p.animate([
+      { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+      { transform: 'translate(' + Math.cos(angle) * far + 'px,' + Math.sin(angle) * far + 'px) scale(.5)', opacity: 0 }
+    ], { duration: 900, easing: 'ease-out' }).onfinish = function () { p.remove(); };
+  }
+  el.addEventListener('mouseenter', function () { clearInterval(timer); emit(); timer = setInterval(emit, 90); });
+  el.addEventListener('mouseleave', function () { clearInterval(timer); });
+});
+</script>
+<script src="pinball.js"></script>
 </body>
 </html>

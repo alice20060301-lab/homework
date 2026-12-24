@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作品集｜陳羽姍</title>
+<link rel="stylesheet" href="fonts/huninn.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lightbox.css">
+</head>
+<body>
+<nav><ul>
+<li><a href="index.html">首頁</a></li><li><a href="about.html">關於我</a></li>
+<li><a href="gallery.html">作品集</a><ul><li><a href="gallery.html#design">平面設計</a></li><li><a href="gallery.html#books">書籍作品</a></li><li><a href="gallery.html#draw">繪畫練習</a></li><li><a href="gallery.html#video">影片</a></li></ul></li>
+<li><a href="contect.html">聯絡我</a></li></ul></nav>
+<div class="banner"><div class="title"><h1>作品集</h1></div></div>
+<div class="container" id="design"><h2>平面設計</h2><div class="design-grid">
+<div class="cell">
+<div class="gallery-img"><a href="works/薯在家.jpg" data-lightbox="works" data-title="薯在家"><img src="works/薯在家.jpg" alt="薯在家"></a><div class="text">薯在家</div></div>
+<div class="gallery-img"><a href="works/生育權.jpg" data-lightbox="works" data-title="生育權"><img src="works/生育權.jpg" alt="生育權"></a><div class="text">生育權</div></div>
+</div>
+<div class="cell">
+<div class="gallery-img"><a href="works/醫療廢棄物.jpg" data-lightbox="works" data-title="醫療廢棄物"><img src="works/醫療廢棄物.jpg" alt="醫療廢棄物"></a><div class="text">醫療廢棄物</div></div>
+</div>
+<div class="cell">
+<div class="gallery-img"><a href="works/環保海報.jpg" data-lightbox="works" data-title="環保海報"><img src="works/環保海報.jpg" alt="環保海報"></a><div class="text">環保海報</div></div>
+</div>
+<div class="cell">
+<div class="gallery-img"><a href="works/跟著捷咪去旅行.jpg" data-lightbox="works" data-title="跟著捷咪去旅行"><img src="works/跟著捷咪去旅行.jpg" alt="跟著捷咪去旅行"></a><div class="text">跟著捷咪去旅行</div></div>
+</div>
+</div></div>
+<div class="container" id="books"><h2>書籍作品</h2></div>
+<div id="shelf"></div>
+<div id="bookBox"><button id="closeBook">✕ 關閉</button>
+<div class="book-wrap"><div id="book"></div></div>
+<p class="book-nav"><button id="bookPrev">◀ 上一頁</button><button id="bookNext">下一頁 ▶</button><button id="zoomBtn">🔍 放大鏡</button></p>
+</div>
+<div class="container" id="draw"><h2>繪畫練習</h2><div class="gallery">
+<div class="gallery-img"><a href="works/自畫像.jpg" data-lightbox="works" data-title="自畫像"><img src="works/自畫像.jpg" alt="自畫像"></a><div class="text">自畫像</div></div>
+<div class="gallery-img"><a href="works/中國古畫.jpg" data-lightbox="works" data-title="中國古畫"><img src="works/中國古畫.jpg" alt="中國古畫"></a><div class="text">中國古畫</div></div>
+<div class="gallery-img"><a href="works/小熊.jpg" data-lightbox="works" data-title="小熊"><img src="works/小熊.jpg" alt="小熊"></a><div class="text">小熊</div></div>
+<div class="gallery-img"><a href="works/握筆練習.jpg" data-lightbox="works" data-title="握筆練習"><img src="works/握筆練習.jpg" alt="握筆練習"></a><div class="text">握筆練習</div></div>
+<div class="gallery-img"><a href="works/邱比特.jpg" data-lightbox="works" data-title="邱比特"><img src="works/邱比特.jpg" alt="邱比特"></a><div class="text">邱比特</div></div>
+<div class="gallery-img"><a href="works/鏡像貓咪.jpg" data-lightbox="works" data-title="鏡像貓咪"><img src="works/鏡像貓咪.jpg" alt="鏡像貓咪"></a><div class="text">鏡像貓咪</div></div>
+</div></div>
+<div class="container" id="video"><h2>影片</h2><div class="video-grid">
+<div class="gallery-img"><iframe src="https://drive.google.com/file/d/1cCM5ofBE5c27pId_096TEVsvihoY4m1T/preview" allow="autoplay; fullscreen" allowfullscreen></iframe><div class="text">小鳥的搖擺瞬間</div></div>
+<div class="gallery-img"><iframe src="https://drive.google.com/file/d/1zn_MLLYndewvDET3JxjMRle6PQIE-mkv/preview" allow="autoplay; fullscreen" allowfullscreen></iframe><div class="text">燈塔</div></div>
+<div class="gallery-img"><iframe src="https://drive.google.com/file/d/1lBFx_Wbh6z3YSEHTV8YmhiQroDNwJIxa/preview" allow="autoplay; fullscreen" allowfullscreen></iframe><div class="text">聖誕節</div></div>
+<div class="gallery-img"><iframe src="https://drive.google.com/file/d/1HX3W86w8YFtSUS0EGEkIHgafnIOXadXS/preview" allow="autoplay; fullscreen" allowfullscreen></iframe><div class="text">西門紅樓</div></div>
+</div></div>
+<footer>profile</footer>
+<script src="lightbox-plus-jquery.js"></script>
+<script src="works.js"></script>
+<script src="books.js"></script>
+<script>
+// 點封面放大翻頁書，按 ✕、背景或 Esc 關閉
+function showBook(open) {
+  $('#bookBox').toggleClass('open', open);
+  $('body').toggleClass('lb-disable-scrolling', open);
+}
+$('#closeBook').click(function () { showBook(false); });
+$('#bookBox').click(function (e) { if (e.target === this) showBook(false); });
+$(document).keydown(function (e) { if (e.key === 'Escape') showBook(false); });
+</script>
+<div id="videoBox"><button id="closeVideo">✕ 關閉</button><div id="videoStage"></div></div>
+<div id="lens"></div>
+<script>
+// 放大鏡：開啟後，滑鼠（或手指）移到書頁上即可放大
+(function () {
+  var ZOOM = 2.5;  // 放大倍率
+  var book = document.getElementById('book'), lens = document.getElementById('lens');
+  var btn = document.getElementById('zoomBtn'), on = false;
+  function set(v) {
+    on = v;
+    btn.textContent = on ? '🔍 關閉放大鏡' : '🔍 放大鏡';
+    book.classList.toggle('zooming', on);
+    lens.style.display = 'none';
+  }
+  btn.addEventListener('click', function () { set(!on); });
+  function move(e) {
+    if (!on) return;
+    var r = book.getBoundingClientRect(), sheets = book.querySelectorAll('.sheet');
+    var turned = book.querySelectorAll('.sheet.flipped').length;
+    var right = e.clientX >= r.left;
+    var d = Math.abs(e.clientX - r.left), up = r.bottom - e.clientY;  // 離裝訂線、下緣的距離
+    var sheet, w, h;
+    // 從最上面那張往下找，第一張蓋到滑鼠位置的紙
+    for (var n = right ? turned : turned - 1; n >= 0 && n < sheets.length; n += right ? 1 : -1) {
+      var k = +sheets[n].dataset.size || 1;
+      if (d <= r.width * k && up >= 0 && up <= r.height * k) { sheet = sheets[n]; w = r.width * k; h = r.height * k; break; }
+    }
+    if (!sheet) { lens.style.display = 'none'; return; }
+    var x = right ? d : w - d, y = h - up;
+    lens.style.display = 'block';
+    var half = lens.offsetWidth / 2;
+    lens.style.left = e.clientX - half + 'px';
+    lens.style.top = e.clientY - half + 'px';
+    lens.style.backgroundImage = 'url("' + sheet.querySelector(right ? '.front' : '.back').getAttribute('src') + '")';
+    lens.style.backgroundSize = w * ZOOM + 'px ' + h * ZOOM + 'px';
+    lens.style.backgroundPosition = (half - 4 - x * ZOOM) + 'px ' + (half - 4 - y * ZOOM) + 'px';
+  }
+  document.addEventListener('pointermove', move);
+  document.addEventListener('pointerdown', move);
+  // 放大鏡開啟時，點書頁不翻頁（翻頁請用按鈕）
+  book.addEventListener('click', function (e) { if (on) e.stopPropagation(); }, true);
+  ['bookPrev', 'bookNext', 'closeBook'].forEach(function (id) {
+    document.getElementById(id).addEventListener('click', function () { lens.style.display = 'none'; });
+  });
+  $('#closeBook').click(function () { set(false); });
+  $('#bookBox').click(function (e) { if (e.target === this) set(false); });
+  $(document).keydown(function (e) { if (e.key === 'Escape') set(false); });
+})();
+</script>
+<script>
+// 從首頁彈珠台過來時（網址帶有 ?cat=類別&work=作品名），捲到該類別並點開作品
+$(function () {
+  var q = new URLSearchParams(location.search), cat = q.get('cat'), name = q.get('work');
+  var section = cat && document.getElementById(cat);
+
+  function closeVideo() { $('#videoBox').removeClass('open'); $('#videoStage').empty(); }
+  $('#closeVideo').click(closeVideo);
+  $('#videoBox').click(function (e) { if (e.target === this) closeVideo(); });
+  $(document).keydown(function (e) { if (e.key === 'Escape') closeVideo(); });
+
+  if (!section || !name) return;
+  section.scrollIntoView();
+  if (cat === 'books') {
+    $('#shelf figure').filter(function () { return $(this).find('figcaption').text() === name; }).click();
+  } else if (cat === 'video') {
+    var item = $('#video .gallery-img').filter(function () { return $(this).find('.text').text() === name; });
+    if (item.length) {
+      $('#videoStage').append(item.find('iframe').clone(), $('<p>').text(name));
+      $('#videoBox').addClass('open');
+    }
+  } else {
+    $('a[data-lightbox]').filter(function () { return $(this).find('img').attr('alt') === name; }).click();
+  }
+  // 重新整理時不要再自動跳出
+  try { history.replaceState(null, '', location.pathname + '#' + cat); } catch (e) {}
+});
+</script>
+</body>
+</html>

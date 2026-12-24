@@ -1,0 +1,375 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/*Header*/
+nav {
+    width: 100%;
+    height: 60px;
+    background-color: #ffffff;
+    opacity: .75;
+}
+
+/*box-sizing在這裡要更換成content-box*/
+.logo {
+    box-sizing: content-box;
+    width: 40px;
+    height: auto;
+    float: left;
+    padding: 10px 40px;
+}
+
+.logo:hover {
+    opacity: .5;
+    transition: all .75s;
+}
+
+nav ul {
+    float: left;
+}
+
+nav ul li {
+    float: left;
+    list-style: none;
+    position: relative;
+}
+
+nav ul li a {
+    display: block;
+    width: 130px;
+    background-color: #ffffff;
+    font-family: sans-serif;
+    color: #333333;
+    font-size: 14px;
+    padding: 22px 14px;
+    text-decoration: none;
+}
+
+nav ul li a:hover {
+    background-color: #cccccc;
+    transition: all .3s;
+}
+
+nav ul li ul {
+    display: none;
+    background-color: #ffffff;
+    padding: 10px;
+    position: absolute;
+    border-radius: 0px 0px 10px 10px;
+}
+
+nav ul li:hover ul {
+    display: block;
+}
+
+nav ul li ul li a {
+    width: 150px;
+    padding: 10px 15px;
+}
+
+nav ul li ul li a:hover {
+    background-color: #cccccc;
+    transition: all .3s;
+}
+
+/*Hero Image*/
+.hero {
+    background-image: url("images/forest.jpg");
+    height: 100vh;
+    width: 100%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+}
+
+/*Main Page Slogan*/
+.slogan {
+    color: #ffffff;
+    font-family: sans-serif;
+    font-size: 90px;
+    text-align: center;
+    font-weight: bold;
+    padding-top: 30vh;
+}
+
+/*Enter Button*/
+.entrance {
+    display: block;
+    width: 280px;
+    color: #011080;
+    text-decoration: none;
+    margin: auto;
+}
+
+.entrance:hover {
+    color: #011080;
+    text-decoration: none;
+}
+
+.button {
+    border: 3px solid #011080;
+    font-size: 30px;
+    width: 280px;
+    text-align: center;
+    margin: 50px auto 0 auto;
+    padding: 15px 0;
+    border-radius: 20px;
+    transition: all .3s;
+}
+
+.button:hover {
+    background-color: #ffffff;
+}
+
+/*Banner Image*/
+.banner {
+    background-image: url(images/forest.jpg);
+    height: 60vh;
+    width: 100%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+}
+
+/*Sub-Page Title*/
+.title {
+    color: #ffffff;
+    font-family: sans-serif;
+    font-size: 48px;
+    text-align: center;
+    padding-top: 20vh;
+}
+
+/*Gallery*/
+.container {
+    text-align: center;
+    font-size: 20px;
+    line-height: 100px;
+    font-family: sans-serif;
+    color: #333333;
+}
+
+.gallery {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.gallery-img {
+    padding: 10px 20px 10px 20px;
+}
+
+img {
+    width: 400px;
+}
+
+img:hover {
+    opacity: .5;
+    transition: all .75s;
+}
+
+.text {
+    padding: 10px 10px 5px 10px;
+    text-align: center;
+    font-size: 15px;
+}
+
+/*Footer*/
+footer {
+    padding: 30px;
+    font-size: 17px;
+    font-weight: bold;
+    text-align: center;
+    background-color: #f9f9f9;
+    color: #333333;
+    font-family: sans-serif;
+    letter-spacing: 1px;
+}
+
+/* 作品集新增樣式 */
+body { font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; color: #333; }
+nav { height: auto; min-height: 60px; display: flow-root; position: sticky; top: 0; z-index: 100; opacity: 1; }
+/* 錨點跳轉時避免標題被固定選單蓋住 */
+html { scroll-padding-top: 70px; }
+nav ul li ul { z-index: 20; }
+.container { line-height: 1.6; padding: 48px 16px 0; }
+.gallery { align-items: flex-start; margin-top: 20px; }
+.gallery img, .gallery video { width: 400px; max-width: 100%; height: 300px; object-fit: contain; background: #f2f2f2; }
+.gallery-img { max-width: 100%; }
+.pdf { text-align: center; margin: 24px; }
+.about { max-width: 640px; margin: 0 auto; padding: 48px 20px; text-align: center; line-height: 2; }
+.about img { width: 240px; max-width: 100%; }
+@media (max-width: 700px) {
+  .logo { padding: 10px 16px; }
+  nav ul { clear: both; }
+  nav ul li a { width: auto; }
+  .slogan { font-size: 24px; }
+  html { scroll-padding-top: 130px; }
+}
+
+/* PDF 展示 */
+.pdf-view { display: block; width: 70%; max-width: 900px; height: 80vh; border: none; margin: 32px auto 0; background: #eee; }
+
+/* 縮圖依原比例顯示，不留灰邊 */
+.gallery img { height: auto; background: none; }
+
+/* 平面設計 2x2 網格 */
+.design-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 1000px; margin: 20px auto 0; align-items: start; }
+.design-grid .cell { display: flex; flex-direction: column; gap: 16px; }
+.design-grid .gallery-img { padding: 0; }
+.design-grid img { width: 100%; height: auto; }
+@media (max-width: 700px) { .design-grid { grid-template-columns: 1fr; } }
+
+/* 影片 2x2 網格 */
+.video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 1000px; margin: 20px auto 0; }
+.video-grid .gallery-img { padding: 0; }
+.video-grid video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #000; }
+@media (max-width: 700px) { .video-grid { grid-template-columns: 1fr; } }
+
+/* 米色導覽列＋橢圓白框 */
+nav { background: #f3ead8; }
+nav ul li a { background: #fff; color: #000; border: 2px solid #fff; border-radius: 999px; text-align: center; width: 120px; margin: 6px; padding: 12px 8px; }
+nav ul li a:hover, nav ul li ul li a:hover { background: #e6d5b3; }
+nav ul li ul { background: #f3ead8; padding: 4px; }
+nav ul li ul li { float: none; }
+nav ul li ul li a { width: 130px; padding: 8px; }
+
+/* 關於我圖案 */
+.about { max-width: 800px; }
+.shapes { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; margin-top: 32px; }
+.shape { width: 200px; transition: transform .3s; }
+.shape:hover { transform: scale(1.08); }
+.shape path { fill: #f3ead8; stroke: #000; stroke-width: 2; }
+.shape text { text-anchor: middle; font-size: 24px; fill: #000; }
+
+/* 縮圖縮小為原本的 1/3 */
+.gallery img { width: 133px; }
+.design-grid { grid-template-columns: repeat(4, 163px); justify-content: center; gap: 16px; }
+.video-grid { grid-template-columns: repeat(2, 163px); justify-content: center; gap: 16px; }
+.video-grid iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
+@media (max-width: 720px) { .design-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 0 8px; } }
+
+/* 翻頁書 */
+.book-wrap { width: min(92vw, 800px); margin: 32px auto 0; perspective: 2000px; }
+#book { position: relative; width: 50%; margin-left: 50%; aspect-ratio: 2481 / 3508; transform-style: preserve-3d; transition: transform .8s; cursor: pointer; }
+.sheet { position: absolute; inset: 0; transform-origin: left; transform-style: preserve-3d; transition: transform .8s; }
+.sheet img { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 2px 10px #0004; background: #fff; }
+.sheet img:hover { opacity: 1; }
+.sheet .back { transform: rotateY(180deg); }
+.sheet.flipped { transform: rotateY(-180deg); }
+.book-nav { text-align: center; margin-top: 16px; }
+.book-nav button { margin: 0 8px; padding: 8px 20px; border: 1px solid #999; border-radius: 20px; background: #f3ead8; cursor: pointer; }
+
+/* 放大圖片：介紹文字在右側 */
+.lightbox:not([style*="display: none"]) { display: flex !important; justify-content: center; align-items: flex-start; }
+.lightbox .lb-outerContainer { margin: 0; flex: none; }
+.lightbox .lb-dataContainer { width: 280px !important; margin: 0 0 0 16px; flex: none; }
+.lb-data .lb-caption { display: block; line-height: 1.8; font-weight: normal; font-size: 14px; }
+.lb-caption h3 { color: #fff; margin-bottom: 8px; }
+@media (max-width: 700px) {
+  .lightbox:not([style*="display: none"]) { flex-direction: column; align-items: center; }
+  .lightbox .lb-dataContainer { margin: 8px 0 0; }
+}
+
+/* 首頁的三個圖案 */
+.slogan .shapes { margin-top: 50px; }
+.slogan .shape { width: 180px; }
+.slogan .shape path { fill: #fff; }
+.slogan .shape:hover path { fill: #f3ead8; }
+@media (max-width: 700px) { .slogan .shapes { gap: 8px; } .slogan .shape { width: 30%; } }
+
+/* 發射出去的小圖案 */
+.spark { position: fixed; pointer-events: none; z-index: 50; overflow: visible; }
+.spark path { fill: #fff; stroke: #000; stroke-width: 6; }
+
+/* PDF：小封面，點開才放大翻頁 */
+.book-cover { text-align: center; margin-top: 20px; font-size: 15px; }
+.book-cover img { width: 163px; cursor: zoom-in; box-shadow: 0 2px 10px #0004; }
+#bookBox { display: none; position: fixed; inset: 0; z-index: 9000; background: #000d; flex-direction: column; justify-content: center; align-items: center; }
+#bookBox.open { display: flex; }
+#bookBox .book-wrap { width: min(94vw, calc((100vh - 140px) * 1.414)); margin: 0; }
+#closeBook { position: absolute; top: 16px; right: 16px; padding: 8px 16px; border: 0; border-radius: 20px; background: #fff; cursor: pointer; }
+
+/* 影片橫向 1x4 */
+.video-grid { grid-template-columns: repeat(4, 163px); }
+@media (max-width: 720px) { .video-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 0 8px; } }
+
+/* 放大鏡 */
+#lens { display: none; position: fixed; width: 240px; height: 240px; border: 4px solid #fff; border-radius: 50%; box-shadow: 0 4px 16px #0008; background-repeat: no-repeat; background-color: #fff; z-index: 9500; pointer-events: none; }
+#book.zooming { cursor: crosshair; touch-action: none; }
+
+/* 三本書橫向排列 */
+#shelf { display: flex; justify-content: center; align-items: flex-end; gap: 24px; margin-top: 20px; padding: 0 8px; }
+#shelf figure { width: 163px; text-align: center; font-size: 15px; cursor: zoom-in; }
+#shelf img { width: 100%; box-shadow: 0 2px 10px #0004; }
+
+/* 首頁四個圖案（手機版） */
+@media (max-width: 700px) { .slogan .shape { width: 22%; } }
+
+/* 彈珠台 */
+.shapes { align-items: center; }
+#pinBtn { width: 110px; border: 0; background: none; cursor: pointer; transition: transform .3s; }
+#pinBtn:hover { transform: scale(1.1) rotate(-4deg); }
+#pinBtn svg { width: 100%; display: block; }
+#pinBox { display: none; position: fixed; inset: 0; z-index: 9000; background: #000d; flex-direction: column; align-items: center; justify-content: center; font-family: sans-serif; }
+#pinBox.open { display: flex; }
+#pinBox > p { color: #fff; margin-bottom: 8px; }
+#pinBox canvas { height: min(80vh, 150vw); touch-action: none; cursor: grab; user-select: none; }
+#pinClose { position: absolute; top: 16px; right: 16px; padding: 8px 16px; border: 0; border-radius: 20px; background: #fff; cursor: pointer; }
+#pinResult { display: none; position: absolute; inset: 0; background: #000c; align-items: center; justify-content: center; }
+#pinResult > div { background: #fff; border-radius: 16px; padding: 20px; text-align: center; width: min(90vw, 480px); }
+#pinResult img { width: auto; max-width: 100%; max-height: 60vh; }
+#pinResult img:hover { opacity: 1; }
+#pinResult iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; }
+#pinResult p { margin-top: 12px; }
+#pinResult a, #pinAgain { display: inline-block; margin: 0 8px; padding: 8px 16px; border: 1px solid #999; border-radius: 20px; background: #f3ead8; color: #000; text-decoration: none; font-size: 14px; cursor: pointer; }
+
+/* 首頁比例：內容縮為 75%，頁籤不變 */
+.hero { height: calc(100vh - 60px); min-height: 420px; }
+@media (min-width: 701px) {
+  .slogan { padding-top: 18vh; }
+  .slogan h1 { font-size: min(135px, 10.5vw); }
+  .slogan .shapes { margin-top: 36px; gap: 30px; }
+  .slogan .shape { width: 135px; }
+  .slogan #pinBtn { width: 83px; }
+}
+
+/* 關於我：圖片在左、文字在右 */
+.about-row { display: flex; align-items: center; justify-content: center; gap: 48px; max-width: 900px; min-height: 60vh; text-align: left; }
+.about-row img { width: 300px; flex: none; }
+@media (max-width: 700px) { .about-row { flex-direction: column; gap: 24px; text-align: center; } .about-row img { width: 240px; } }
+
+/* 聯絡我：名牌 */
+.badge-wrap { display: flex; flex-direction: column; align-items: center; padding: 0 16px 56px; }
+.lanyard { width: 26px; height: 90px; background: #a9604f; position: relative; }
+.lanyard::after { content: ""; position: absolute; bottom: -22px; left: -5px; width: 36px; height: 36px; border-radius: 6px; background: linear-gradient(#ddd, #999); z-index: 1; }
+.badge { width: min(100%, 360px); background: #fff; border: 3px solid #000; border-radius: 20px; overflow: hidden; text-align: center; box-shadow: 0 12px 30px #0003; }
+.badge-top { background: #f3ead8; border-bottom: 3px solid #000; padding: 34px 0 12px; position: relative; font-weight: bold; letter-spacing: 6px; }
+.badge-hole { position: absolute; top: 10px; left: 50%; width: 60px; height: 14px; margin-left: -30px; border-radius: 10px; background: #fff; border: 2px solid #000; }
+.badge img { width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 3px solid #000; margin-top: 24px; }
+.badge img:hover { opacity: 1; }
+.badge h1 { font-size: 34px; letter-spacing: 8px; text-indent: 8px; margin-top: 8px; }
+.badge-role { font-size: 14px; color: #666; }
+.badge dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; margin: 20px 24px 28px; padding-top: 18px; border-top: 2px dashed #999; text-align: left; font-size: 15px; align-items: baseline; }
+.badge dt { font-weight: bold; color: #a9604f; }
+.badge dd { overflow-wrap: anywhere; }
+.badge a { color: #333; }
+
+/* 影片放大播放 */
+#videoBox { display: none; position: fixed; inset: 0; z-index: 9000; background: #000d; align-items: center; justify-content: center; }
+#videoBox.open { display: flex; }
+#videoStage { width: min(92vw, 900px, 130vh); text-align: center; color: #fff; }
+#videoStage iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
+#closeVideo { position: absolute; top: 16px; right: 16px; padding: 8px 16px; border: 0; border-radius: 20px; background: #fff; cursor: pointer; }
+
+/* 字體：英文與數字用 serif，中文用粉圓體 */
+body, body * { font-family: "Times New Roman", Tinos, Georgia, Huninn, serif !important; }
+
+/* 首頁四個分類圖案：各自的顏色，不要黑框 */
+.slogan .shape path, .slogan .shape:hover path, .spark path { fill: var(--c); stroke: none; }
