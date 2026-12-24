@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>作品集｜陳羽姍</title>
-<link rel="stylesheet" href="fonts/huninn.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lightbox.css">
+<link rel="stylesheet" href="fonts/huninn.css"><link rel="stylesheet" href="style.css?v=3"><link rel="stylesheet" href="lightbox.css">
 </head>
 <body>
 <nav><ul>
@@ -30,7 +30,7 @@
 <div id="shelf"></div>
 <div id="bookBox"><button id="closeBook">✕ 關閉</button>
 <div class="book-wrap"><div id="book"></div></div>
-<p class="book-nav"><button id="bookPrev">◀ 上一頁</button><button id="bookNext">下一頁 ▶</button><button id="bookLast">最後一頁 ⏭</button><button id="zoomBtn">🔍 放大鏡</button></p>
+<p class="book-nav"><button id="bookFirst">⏮ 第一頁</button><span class="book-arrows"><button id="bookPrev" aria-label="上一頁"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M10 0V12L0 6Z"/></svg></button><button id="bookNext" aria-label="下一頁"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0L10 6L0 12Z"/></svg></button></span><button id="bookLast">最末頁 ⏭</button><button id="zoomBtn">🔍 放大鏡</button></p>
 </div>
 <div class="container" id="draw"><h2>繪畫練習</h2><div class="gallery">
 <div class="gallery-img"><a href="works/自畫像.jpg" data-lightbox="works" data-title="自畫像"><img src="works/自畫像.jpg" alt="自畫像"></a><div class="text">自畫像</div></div>
@@ -48,8 +48,8 @@
 </div></div>
 <footer>profile</footer>
 <script src="lightbox-plus-jquery.js"></script>
-<script src="works.js"></script>
-<script src="books.js"></script>
+<script src="works.js?v=3"></script>
+<script src="books.js?v=3"></script>
 <script>
 // 點封面放大翻頁書，按 ✕、背景或 Esc 關閉
 function showBook(open) {
@@ -101,7 +101,7 @@ $(document).keydown(function (e) { if (e.key === 'Escape') showBook(false); });
   document.addEventListener('pointerdown', move);
   // 放大鏡開啟時，點書頁不翻頁（翻頁請用按鈕）
   book.addEventListener('click', function (e) { if (on) e.stopPropagation(); }, true);
-  ['bookPrev', 'bookNext', 'bookLast', 'closeBook'].forEach(function (id) {
+  ['bookFirst', 'bookPrev', 'bookNext', 'bookLast', 'closeBook'].forEach(function (id) {
     document.getElementById(id).addEventListener('click', function () { lens.style.display = 'none'; });
   });
   $('#closeBook').click(function () { set(false); });

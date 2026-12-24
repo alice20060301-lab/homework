@@ -377,3 +377,13 @@ body, body * { font-family: "Times New Roman", Tinos, Georgia, Huninn, serif !im
 
 /* 首頁五個圖案的陰影 */
 .slogan .shape, .slogan #pinBtn { filter: drop-shadow(0 8px 10px #0006); }
+
+/* 翻書按鈕：左右箭頭合併在一個圓角長方形裡 */
+.book-nav { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; }
+.book-arrows { display: inline-flex; gap: 24px; margin: 4px 8px; border: 1px solid #999; border-radius: 999px; background: #f3ead8; overflow: hidden; }
+.book-nav .book-arrows button { margin: 0; padding: 10px 24px; border: 0; border-radius: 0; background: none; }
+.book-nav .book-arrows button:hover { background: #e6d5b3; }
+.book-arrows svg { display: block; width: 12px; height: 14px; fill: #333; }
+
+/* 噴射出的小圖案顏色加深 */
+.spark { filter: brightness(.85) saturate(1.5); }
