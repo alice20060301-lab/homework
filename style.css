@@ -374,3 +374,6 @@ body, body * { font-family: "Times New Roman", Tinos, Georgia, Huninn, serif !im
 
 /* 首頁四個分類圖案：各自的顏色，不要黑框 */
 .slogan .shape path, .slogan .shape:hover path, .spark path { fill: var(--c); stroke: none; }
+
+/* 首頁五個圖案的陰影 */
+.slogan .shape, .slogan #pinBtn { filter: drop-shadow(0 8px 10px #0006); }
