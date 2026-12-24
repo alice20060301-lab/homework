@@ -264,7 +264,7 @@ nav ul li ul li a { width: 130px; padding: 8px; }
 .sheet .back { transform: rotateY(180deg); }
 .sheet.flipped { transform: rotateY(-180deg); }
 .book-nav { text-align: center; margin-top: 16px; }
-.book-nav button { margin: 0 8px; padding: 8px 20px; border: 1px solid #999; border-radius: 20px; background: #f3ead8; cursor: pointer; }
+.book-nav button { margin: 4px 8px; padding: 8px 20px; border: 1px solid #999; border-radius: 20px; background: #f3ead8; cursor: pointer; }
 
 /* 放大圖片：介紹文字在右側 */
 .lightbox:not([style*="display: none"]) { display: flex !important; justify-content: center; align-items: flex-start; }

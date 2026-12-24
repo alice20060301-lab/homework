@@ -32,5 +32,6 @@ var books = [
   });
   $('#bookPrev').click(function () { flip(-1); });
   $('#bookNext').click(function () { flip(1); });
+  $('#bookLast').click(function () { flip(total); });
   $('#book').on('click', '.sheet', function () { flip($(this).hasClass('flipped') ? -1 : 1); });
 })();
