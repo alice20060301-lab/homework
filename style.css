@@ -387,3 +387,11 @@ body, body * { font-family: "Times New Roman", Tinos, Georgia, Huninn, serif !im
 
 /* 噴射出的小圖案顏色加深 */
 .spark { filter: brightness(.85) saturate(1.5); }
+
+/* 作品預覽：滑鼠移上去微微放大 */
+.design-grid .gallery-img img, .gallery .gallery-img img, #shelf figure img, .video-grid iframe { transition: transform .25s ease, box-shadow .25s ease; }
+.gallery-img a:hover img, .gallery-img a:focus-visible img, #shelf figure:hover img, .video-grid .gallery-img:hover iframe { opacity: 1; transform: scale(1.08); box-shadow: 0 8px 18px #0004; position: relative; z-index: 2; }
+@media (prefers-reduced-motion: reduce) { .gallery-img img, #shelf img, .video-grid iframe { transition: none !important; } }
+
+/* 音效開關 */
+#soundBtn { position: fixed; right: 16px; bottom: 16px; z-index: 90; padding: 8px 16px; border: 1px solid #999; border-radius: 20px; background: #f3ead8; cursor: pointer; }
